@@ -12,7 +12,7 @@ app = Flask(__name__)
 
 @app.get("/meetings/<meeting_id>")
 def meeting(meeting_id):
-    return jsonify(get_meeting(meeting_id).dict(exclude={"transcript"}))
+    return jsonify(get_meeting(meeting_id).model_dump(exclude={"transcript"}))
 
 
 @app.post("/meetings/<meeting_id>/summary")
@@ -20,4 +20,4 @@ def share_summary(meeting_id):
     found = get_meeting(meeting_id)
     summary = Summary(meeting_id=found.id, text=summarize(found))
     summary.posted = post_summary(summary)
-    return jsonify(summary.dict())
+    return jsonify(summary.model_dump())
