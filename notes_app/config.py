@@ -10,6 +10,6 @@ SUMMARY_MODEL = os.getenv("SUMMARY_MODEL", "gpt-5-mini")
 # through a proxy when HTTPS_PROXY is set.
 HTTP_OPTIONS = {
     "timeout": float(os.getenv("HTTP_TIMEOUT", "10")),
-    "proxies": os.getenv("HTTPS_PROXY") or None,
+    "proxy": os.getenv("HTTPS_PROXY") or None,
     "headers": {"User-Agent": "meeting-notes/1.4"},
 }

@@ -9,4 +9,4 @@ def get_meeting(meeting_id: str) -> Meeting:
     with make_client(CALENDAR_URL) as client:
         response = client.get(f"/meetings/{meeting_id}")
         response.raise_for_status()
-    return Meeting.parse_obj(response.json())
+    return Meeting.model_validate(response.json())
